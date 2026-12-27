@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>BK-Invoice Portal - Quản trị</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f3f5f8; margin: 0; padding: 24px; }
+    .wrap { max-width: 760px; margin: 0 auto; background: #fff; padding: 24px; border-radius: 10px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+    .alert { padding: 12px; background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; border-radius: 6px; margin-bottom: 16px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { border: 1px solid #cbd5e1; padding: 10px; text-align: left; }
+    th { background: #f8fafc; }
+    a { color: #1e40af; text-decoration: none; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h2>Khu vực Quản trị ({{ 'VULNERABLE' if mode == 'vulnerable' else 'PATCHED' }} :{{ port }})</h2>
+    <p>Đang đăng nhập dưới tên: <strong>{{ username }}</strong> | <a href="/dashboard">← Quay lại Dashboard</a></p>
+    {% if fail_open_note %}
+      <div class="alert"><strong>Cảnh báo bảo mật:</strong> {{ fail_open_note }}</div>
+    {% endif %}
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Username</th><th>Role</th></tr>
+      </thead>
+      <tbody>
+        {% for u in users %}
+        <tr><td>{{ u.id }}</td><td>{{ u.username }}</td><td>{{ u.role }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

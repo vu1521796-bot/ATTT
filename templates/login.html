@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>BK-Invoice Portal - Đăng nhập</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f3f5f8; margin: 0; padding: 40px 16px; }
+    .card { max-width: 400px; margin: 0 auto; background: #fff; padding: 28px; border-radius: 10px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: bold; color: #fff; margin-bottom: 12px; }
+    .vuln { background: #c0392b; }
+    .safe { background: #27ae60; }
+    h2 { margin: 0 0 18px; color: #1f2d3d; }
+    label { display: block; margin-top: 12px; font-size: 14px; font-weight: bold; }
+    input { width: 100%; box-sizing: border-box; padding: 9px 10px; margin-top: 6px; border: 1px solid #cbd5e1; border-radius: 6px; }
+    button { width: 100%; margin-top: 18px; padding: 10px; border: none; border-radius: 6px; background: #1e40af; color: #fff; font-weight: bold; cursor: pointer; }
+    .error { margin-top: 12px; padding: 10px; background: #fee2e2; color: #991b1b; border-radius: 6px; font-size: 13px; }
+    .hint { margin-top: 16px; font-size: 12px; color: #475569; background: #f8fafc; padding: 10px; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge {{ 'vuln' if mode == 'vulnerable' else 'safe' }}">
+      {{ 'VULNERABLE MODE' if mode == 'vulnerable' else 'PATCHED MODE' }} (:{{ port }})
+    </span>
+    <h2>BK-Invoice Portal</h2>
+    <form method="POST" action="/login">
+      <label for="username">Tên đăng nhập</label>
+      <input id="username" name="username" type="text" required placeholder="Nhập username...">
+      <label for="password">Mật khẩu</label>
+      <input id="password" name="password" type="password" placeholder="Nhập password...">
+      <button type="submit">Đăng nhập</button>
+    </form>
+    {% if error %}
+      <div class="error">{{ error }}</div>
+    {% endif %}
+    <div class="hint">
+      <strong>Tài khoản mẫu (chỉ chạy localhost):</strong><br>
+      User: <code>hung_user / hung123</code> | <code>duong_user / duong123</code><br>
+      Admin: <code>admin / Admin@123</code>
+    </div>
+  </div>
+</body>
+</html>
